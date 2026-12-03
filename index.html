@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Giovanna Fraiz · Social Media &amp; Audiovisual</title>
 <meta name="description" content="Giovanna Fraiz — social media, fotografia, StoryMaker, vídeo e drone para marcas exigentes, moda e eventos especiais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,44 +290,6 @@ body.editing .gallery.all-empty{display:block}
 footer{background:var(--sig);color:var(--on-dark-muted);border-top:1px solid rgba(196,182,170,.3)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px}
 
-/* painel de edição */
-.fab{position:fixed;right:16px;bottom:16px;z-index:60;min-height:48px;padding:0 22px;background:var(--ink);color:var(--surface);border:0;box-shadow:0 6px 16px rgba(48,33,31,.25);cursor:pointer}
-.panel{position:fixed;top:0;right:0;z-index:70;width:min(420px,100vw);height:100vh;height:100dvh;overflow-y:auto;background:var(--surface);border-left:1px solid var(--ink);box-shadow:0 18px 40px rgba(48,33,31,.2);padding:22px 24px 130px;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);--fl:12px}
-.panel[hidden]{display:none}
-.tx-on [data-t]{outline:1px dashed var(--cereja);outline-offset:3px;cursor:text;min-width:20px}
-.tx-on [data-t]:focus{outline:2px solid var(--cereja);background:rgba(232,196,204,.25)}
-.tx-on .rv{opacity:1!important;transform:none!important}
-.panel.min{height:auto;top:auto;bottom:0;padding-bottom:0;overflow:visible}
-.panel.min>*:not(header):not(.foot):not(.txbar){display:none}
-.panel.min .foot{position:static;width:auto;padding:12px 0 14px}
-.txbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:#4A3C37}
-.panel.min .txbar{display:flex}
-.txbar p{margin:0 0 4px;flex:1 1 100%}
-.panel .wide{width:100%;margin-top:6px}
-.panel header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:8px}
-.panel header b{font:italic 400 26px/1 "Playfair Display",serif;color:var(--accent)}
-.panel h4{margin:26px 0 10px;color:var(--cereja);font:600 12px/1.4 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.panel .hint{font-size:14px;color:#4A3C37;margin:-4px 0 8px}
-.field{display:grid;gap:6px;margin-bottom:16px}
-.field span{font-size:14px;color:#4A3C37}
-.panel select{font:16px "DM Sans",sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
-.panel input[type=range]{width:100%;accent-color:var(--sig);min-height:32px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.row output{font-weight:600}
-.check{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px}
-.check input{width:22px;height:22px;accent-color:var(--sig)}
-.prow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #d9cfc3;font-size:15px}
-.prow .th{width:52px;height:64px;background:var(--surface-alt) center/cover no-repeat;border:1px solid #d9cfc3;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
-.prow .acts{display:flex;gap:6px}
-.vmeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:0 0 12px 64px;border-bottom:1px solid #d9cfc3;margin-top:-1px}
-.vmeta select,.vmeta input{font:15px "DM Sans",sans-serif;min-height:42px;padding:0 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;width:100%}
-.mini{min-height:40px;padding:0 12px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font:600 11px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.mini[disabled]{opacity:.35;cursor:default}
-.panel .foot{position:fixed;bottom:0;right:0;width:min(420px,100vw);background:var(--surface);border-top:1px solid var(--ink);padding:14px 24px;display:grid;gap:8px}
-.panel .foot .btn{flex:1;min-height:48px;font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.status{font-size:14px;color:#4A3C37;min-height:20px}
-.status.err{color:var(--cereja)}
-@media(max-width:600px){.panel{top:auto;bottom:0;width:100vw;height:60vh;height:60dvh;border-left:0;border-top:1px solid var(--ink);padding-top:14px}.panel .foot{width:100vw}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -521,42 +485,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <button class="nx" type="button" id="lbN">Próxima →</button>
 </div>
 
-<button class="fab label" id="fab" type="button" hidden>Editar site</button>
-
-<aside class="panel" id="panel" hidden aria-label="Editar site">
-  <header><b>Editar site</b><button class="mini" id="close" type="button">Fechar</button></header>
-
-  <h4>Textos</h4>
-  <p class="hint">Toque em "Editar textos", depois toque em qualquer texto da página para mudar. Para itálico, selecione a palavra e toque em "Itálico".</p>
-  <button class="btn fill wide label" id="txStart" type="button">Editar textos</button>
-  <button class="btn wide label" id="txReset" type="button">Voltar aos textos originais</button>
-  <div class="txbar" id="txbar">
-    <p>Toque num texto da página para editar.</p>
-    <button class="mini" id="txItalic" type="button">Itálico</button>
-    <button class="mini" id="txDone" type="button">Concluir textos</button>
-  </div>
-
-  <h4>Fontes</h4>
-  <label class="field"><span>Fonte dos títulos</span><select id="fTitle"></select></label>
-  <label class="field"><span>Fonte dos textos</span><select id="fText"></select></label>
-
-  <h4>Leitura</h4>
-  <div class="field"><div class="row"><span>Tamanho do texto</span><output id="oBody"></output></div><input type="range" id="rBody" min="15" max="21" step="1"></div>
-  <div class="field"><div class="row"><span>Letras pequenas (botões, rótulos)</span><output id="oLabel"></output></div><input type="range" id="rLabel" min="10" max="15" step="1"></div>
-  <div class="field"><div class="row"><span>Tamanho dos títulos</span><output id="oTitle"></output></div><input type="range" id="rTitle" min="75" max="130" step="5"></div>
-  <label class="check"><input type="checkbox" id="cContrast"> Texto cinza mais escuro</label>
-
-  <div id="slotRows"></div>
-  <input type="file" id="file" hidden>
-
-  <div class="foot">
-    <div class="status" id="status" role="status"></div>
-    <div class="btns">
-      <button class="btn" id="reset" type="button">Desfazer</button>
-      <button class="btn fill" id="save" type="button">Salvar</button>
-    </div>
-  </div>
-</aside>
 
 <script>
 {
@@ -594,7 +522,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone = o => JSON.parse(JSON.stringify(o));
-  const okUrl = u => typeof u === 'string' && (u.startsWith('/_blob/') || u.startsWith('photos/') || u.startsWith('videos/') || u.startsWith('https://'));
+  const okUrl = u => typeof u === 'string' && (u.startsWith('photos/') || u.startsWith('videos/'));
   const norm = v => typeof v === 'string' ? (okUrl(v) ? {u: v, k: 'img'} : null)
     : (v && okUrl(v.u) ? {u: v.u, k: v.k === 'vid' ? 'vid' : 'img', tag: TAGS[v.tag] ? v.tag : '', cap: typeof v.cap === 'string' ? v.cap.slice(0, 80) : ''} : null);
   const TAGS = {evento: 'Evento · StoryMaker / VideoMaker', empresa: 'Para empresas', ensaio: 'Ensaio'};
@@ -669,13 +597,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
   /* ---------- molduras ---------- */
   for (const f of document.querySelectorAll('.slot')) {
-    const k = f.dataset.slot;
-    const isVid = SLOT_KIND[k] === 'vid';
-    f.innerHTML = `<div class="m"></div>
-      <button type="button" class="ph"><b>${isVid ? 'Seu vídeo aqui' : 'Sua foto aqui'}</b><span>Toque para enviar · ${esc(SLOT_NAME[k] || '')}</span></button>
-      <button type="button" class="swap label">${isVid ? 'Trocar vídeo' : 'Trocar foto'}</button>`;
-    f.querySelector('.ph').addEventListener('click', () => pick(k));
-    f.querySelector('.swap').addEventListener('click', e => { e.stopPropagation(); pick(k); });
+    f.innerHTML = '<div class="m"></div>';
   }
 
   /* vídeos: tocam sozinhos (sem som) quando aparecem na tela */
@@ -742,7 +664,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       setTimeout(() => { if (v._want && v.paused && v.readyState < 2 && v.dataset.state === 'direct') viaBlob(v); }, 7000);
     }
   };
-  const vnear = null;
   const vio = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const e of es) { const v = e.target; if (e.isIntersecting) { v._want = true; play(v, false); } else { v._want = false; v.pause(); } }
   }, {threshold: .6}) : null;
@@ -908,152 +829,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     }
   }
 
-  let saved = clone(BAKED);
-  let cfg = clone(saved);
-  apply(cfg);
-
-  /* ---------- painel (só aparece para quem pode editar) ---------- */
-  let db = null, assets = null, target = null, busy = false;
-  const status = (m, err) => { $('status').textContent = m; $('status').classList.toggle('err', !!err); };
-  $('fTitle').innerHTML = Object.keys(TITLE_FONTS).map(f => `<option>${esc(f)}</option>`).join('');
-  $('fText').innerHTML = Object.keys(TEXT_FONTS).map(f => `<option>${esc(f)}</option>`).join('');
-
-  function syncPanel() {
-    $('fTitle').value = cfg.title in TITLE_FONTS ? cfg.title : 'Playfair Display';
-    $('fText').value = cfg.text in TEXT_FONTS ? cfg.text : 'DM Sans';
-    $('rBody').value = cfg.body; $('oBody').textContent = cfg.body + 'px';
-    $('rLabel').value = cfg.label; $('oLabel').textContent = cfg.label + 'px';
-    $('cContrast').checked = !!cfg.contrast;
-    $('rTitle').value = cfg.ts || 100; $('oTitle').textContent = (cfg.ts || 100) + '%';
-    const p = cfg.photos || {};
-    $('slotRows').innerHTML = GROUPS.map(([title, kind, list]) => `
-      <h4>${esc(title)}</h4>
-      ${kind === 'vid' ? '<p class="hint">Vídeos de até 20 MB cada. Se o seu for maior, me mande no chat que eu comprimo.</p>' : ''}
-      ${list.map(([k, name]) => {
-        const it = norm(p[k]);
-        const th = it ? (it.k === 'vid' ? '<div class="th">vídeo</div>' : `<div class="th" style="background-image:url('${esc(it.u)}')"></div>`) : '<div class="th"></div>';
-        return `<div class="prow">${th}<div>${esc(name)}</div>
-          <div class="acts"><button class="mini" type="button" data-up="${k}">${it ? 'Trocar' : 'Enviar'}</button>
-          <button class="mini" type="button" data-rm="${k}" ${it ? '' : 'disabled'}>Tirar</button></div></div>` +
-          (it && it.k === 'vid' ? `<div class="vmeta">
-            <select data-tag="${k}" aria-label="Etiqueta do vídeo">${[['', 'Sem etiqueta'], ...Object.entries(TAGS)].map(([v, l]) => `<option value="${v}" ${it.tag === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-            <input data-cap="${k}" maxlength="80" placeholder="Legenda (opcional)" value="${esc(it.cap || '')}"></div>` : '');
-      }).join('')}`).join('');
-  }
-  $('slotRows').addEventListener('click', e => {
-    const up = e.target.closest('[data-up]'), rm = e.target.closest('[data-rm]');
-    if (up) pick(up.dataset.up);
-    if (rm) { cfg.photos = {...cfg.photos, [rm.dataset.rm]: null}; changed(); }
-  });
-  function changed() { apply(cfg); syncPanel(); status('Alterações ainda não salvas.'); }
-  function setMeta(k, field, val) {
-    const it = norm(cfg.photos[k]); if (!it) return;
-    cfg.photos = {...cfg.photos, [k]: {...it, [field]: val}};
-    apply(cfg); status('Alterações ainda não salvas.');
-  }
-  $('slotRows').addEventListener('change', e => {
-    if (e.target.dataset.tag !== undefined) setMeta(e.target.dataset.tag, 'tag', e.target.value);
-    if (e.target.dataset.cap !== undefined) setMeta(e.target.dataset.cap, 'cap', e.target.value.trim());
-  });
-  $('fTitle').addEventListener('change', e => { cfg.title = e.target.value; changed(); });
-  $('fText').addEventListener('change', e => { cfg.text = e.target.value; changed(); });
-  $('rBody').addEventListener('input', e => { cfg.body = +e.target.value; changed(); });
-  $('rLabel').addEventListener('input', e => { cfg.label = +e.target.value; changed(); });
-  $('cContrast').addEventListener('change', e => { cfg.contrast = e.target.checked; changed(); });
-  $('rTitle').addEventListener('input', e => { cfg.ts = +e.target.value; changed(); });
-
-  function textMode(on) {
-    document.body.classList.toggle('tx-on', on);
-    $('panel').classList.toggle('min', on);
-    for (const el of document.querySelectorAll('[data-t]')) {
-      if (on) { el.contentEditable = 'true'; el.spellcheck = true; }
-      else el.removeAttribute('contenteditable');
-    }
-    if (!on) { applyTexts(cfg); syncPanel(); }
-    status(on ? 'Modo de edição de textos ligado.' : (JSON.stringify(cfg) === JSON.stringify(saved) ? '' : 'Alterações ainda não salvas.'));
-  }
-  $('txStart').addEventListener('click', () => textMode(true));
-  $('txDone').addEventListener('click', () => textMode(false));
-  $('txItalic').addEventListener('mousedown', e => e.preventDefault());
-  $('txItalic').addEventListener('click', () => {
-    const el = document.activeElement;
-    if (!el || !el.dataset || !el.dataset.t) { status('Selecione uma palavra num texto primeiro.', true); return; }
-    try { document.execCommand('italic'); } catch (e) {}
-    cfg.texts = {...(cfg.texts || {}), [el.dataset.t]: cleanText(el.innerHTML)};
-    status('Alterações ainda não salvas.');
-  });
-  $('txReset').addEventListener('click', () => { cfg.texts = {}; apply(cfg); status('Textos originais de volta. Toque em Salvar para manter.'); });
-  document.addEventListener('input', e => {
-    const el = e.target.closest && e.target.closest('[data-t]');
-    if (!el || !document.body.classList.contains('tx-on')) return;
-    cfg.texts = {...(cfg.texts || {}), [el.dataset.t]: cleanText(el.innerHTML)};
-    status('Alterações ainda não salvas.');
-  });
-  document.addEventListener('paste', e => {
-    const el = e.target.closest && e.target.closest('[data-t]');
-    if (!el || !document.body.classList.contains('tx-on')) return;
-    e.preventDefault();
-    const txt = (e.clipboardData || window.clipboardData).getData('text/plain');
-    try { document.execCommand('insertText', false, txt); } catch (er) {}
-  });
-  document.addEventListener('click', e => {
-    if (document.body.classList.contains('tx-on') && e.target.closest('[data-t]') && e.target.closest('a')) e.preventDefault();
-  }, true);
-
-  function open() {
-    document.body.classList.add('editing'); $('panel').hidden = false; $('fab').hidden = true;
-    for (const el of document.querySelectorAll('.rv, .clip')) el.classList.add('in');
-    syncPanel(); apply(cfg);
-  }
-  function close() { textMode(false); document.body.classList.remove('editing'); $('panel').hidden = true; $('fab').hidden = false; apply(cfg); }
-  $('fab').addEventListener('click', open);
-  $('close').addEventListener('click', close);
-
-  function pick(slot) {
-    if (!assets || busy) return;
-    target = slot;
-    $('file').accept = SLOT_KIND[slot] === 'vid' ? 'video/*' : 'image/*';
-    $('file').value = ''; $('file').click();
-  }
-  async function shrink(file) {
-    try {
-      const bmp = await createImageBitmap(file);
-      const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-      return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', 0.86));
-    } catch (e) { return file; }
-  }
-  $('file').addEventListener('change', async () => {
-    const f = $('file').files[0];
-    if (!f || !target) return;
-    const isVid = SLOT_KIND[target] === 'vid';
-    if (isVid && !f.type.startsWith('video/')) { status('Esse espaço é para vídeo.', true); return; }
-    if (!isVid && !f.type.startsWith('image/')) { status('Esse espaço é para foto.', true); return; }
-    if (isVid && f.size > 20 * 1024 * 1024) { status('Esse vídeo tem mais de 20 MB. Exporte em 720p ou corte um pouco e tente de novo.', true); return; }
-    busy = true; status(isVid ? 'Enviando vídeo… pode levar um minutinho.' : 'Enviando foto…');
-    try {
-      const res = await assets.upload(isVid ? f : await shrink(f));
-      const url = res && okUrl(res.url) ? res.url : '/_blob/' + res.id;
-      cfg.photos = {...cfg.photos, [target]: {u: url, k: isVid ? 'vid' : 'img'}};
-      changed(); status((isVid ? 'Vídeo' : 'Foto') + ' enviado. Toque em Salvar para manter.');
-    } catch (e) { status('Não consegui enviar. Tente outro arquivo.', true); }
-    busy = false;
-  });
-
-  $('reset').addEventListener('click', () => { cfg = clone(saved); apply(cfg); syncPanel(); status('Voltei para a última versão salva.'); });
-  $('save').addEventListener('click', async () => {
-    if (!db || busy) { status('Não consegui salvar agora. Tente de novo em instantes.', true); return; }
-    busy = true; status('Salvando…');
-    try {
-      await db.doc('site/config').set(clone(cfg));
-      saved = clone(cfg);
-      status('Salvo! Me avise no chat para eu fixar no link público.');
-    } catch (e) { status('Não consegui salvar. Tente de novo.', true); }
-    busy = false;
-  });
-
+  apply(clone(BAKED));
 
 }
 </script>
